@@ -20,7 +20,7 @@ Fikabaren är webbplatsen för ett litet hantverksbageri och kafé. Applikatione
 
 ## Kom igång
 
-Kräver Node.js 20.19 eller senare (se `.nvmrc`).
+Kräver Node.js 24.19 eller senare (se `.nvmrc`).
 
 ```bash
 npm install

@@ -1,7 +1,7 @@
 # Fikabaren ☕
 
 Fikabaren är webbplatsen för ett litet hantverksbageri och kafé. Applikationen är byggd med
-**React** och **Vite** och används som utgångspunkt i gruppuppgiften *Produktionsoptimerad frontend*.
+**React** och **Vite** och används som utgångspunkt i gruppuppgiften _Produktionsoptimerad frontend_.
 
 > ⚠️ Applikationen fungerar, men den är **inte** optimerad för produktion. Den innehåller
 > avsiktliga brister inom prestanda, leverans och tillgänglighet. Er uppgift är att mäta, hitta och
@@ -9,18 +9,18 @@ Fikabaren är webbplatsen för ett litet hantverksbageri och kafé. Applikatione
 
 ## Sidor
 
-| Route | Innehåll |
-| --- | --- |
-| `/` | Startsida med hero, veckans favoriter, galleri, recensioner och nyhetsbrev |
-| `/meny` | Hela menyn med sök, sortering och kategorifilter |
-| `/meny/:id` | Produktsida, t.ex. `/meny/kanelbulle` |
-| `/om-oss` | Historia, statistik (diagram) och personal |
-| `/kontakt` | Kontaktformulär och karta |
-| `/varukorg` | Varukorg (sparas i `localStorage`) |
+| Route       | Innehåll                                                                   |
+| ----------- | -------------------------------------------------------------------------- |
+| `/`         | Startsida med hero, veckans favoriter, galleri, recensioner och nyhetsbrev |
+| `/meny`     | Hela menyn med sök, sortering och kategorifilter                           |
+| `/meny/:id` | Produktsida, t.ex. `/meny/kanelbulle`                                      |
+| `/om-oss`   | Historia, statistik (diagram) och personal                                 |
+| `/kontakt`  | Kontaktformulär och karta                                                  |
+| `/varukorg` | Varukorg (sparas i `localStorage`)                                         |
 
 ## Kom igång
 
-Kräver Node.js 20.19 eller senare (se `.nvmrc`).
+Kräver Node.js 24.19 eller senare (se `.nvmrc`).
 
 ```bash
 npm install
@@ -63,3 +63,10 @@ Blueprint eller skapa tjänsterna manuellt i Render Dashboard. Kom ihåg att upp
 ```
 
 Bilderna är illustrationer genererade för kursen och får användas fritt inom uppgiften.
+
+## Publicerade versioner
+
+| Version                    | URL                                     |
+| -------------------------- | --------------------------------------- |
+| Baseline (v0.1.0-baseline) | https://fikabaren-baseline.onrender.com |
+| Produktion (main)          | https://fikabaren.onrender.com          |

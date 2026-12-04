@@ -1,0 +1,41 @@
+name: Lighthouse
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'Sajt att mäta'
+        default: 'https://fikabaren.onrender.com'
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    env:
+      SITE: ${{ inputs.site || 'https://fikabaren.onrender.com' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vänta på att Render deployar
+        if: github.event_name == 'push'
+        run: sleep 300
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Kör Lighthouse (3 sidor × 5 körningar)
+        run: |
+          npx --yes @lhci/cli@0.15.x collect \
+            --url="$SITE/" \
+            --url="$SITE/meny" \
+            --url="$SITE/meny/kanelbulle"
+          npx --yes @lhci/cli@0.15.x upload
+
+      - name: Spara rapporterna
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ github.run_number }}
+          path: lhci-reports
+          retention-days: 90

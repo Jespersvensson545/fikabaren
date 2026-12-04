@@ -63,3 +63,10 @@ Blueprint eller skapa tjänsterna manuellt i Render Dashboard. Kom ihåg att upp
 ```
 
 Bilderna är illustrationer genererade för kursen och får användas fritt inom uppgiften.
+
+## Publicerade versioner
+
+| Version | URL |
+| --- | --- |
+| Baseline (v0.1.0-baseline) | https://fikabaren-baseline.onrender.com |
+| Produktion (main) | https://fikabaren.onrender.com 

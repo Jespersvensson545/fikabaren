@@ -7,13 +7,13 @@ on:
     inputs:
       site:
         description: 'Sajt att mäta'
-        default: 'https://fikabaren.onrender.com'
+        default: 'https://fikabaren-3ief.onrender.com'
 
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
     env:
-      SITE: ${{ inputs.site || 'https://fikabaren.onrender.com' }}
+      SITE: ${{ inputs.site || 'https://fikabaren-3ief.onrender.com' }}
     steps:
       - uses: actions/checkout@v4
 

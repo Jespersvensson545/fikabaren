@@ -92,4 +92,57 @@ AI
 
 jag har avänt AI för att hjälpa mig skriva dokumentationen så att det ser bra ut och är lätt att läsa och se vad som har ändrats och hur det har påverkat appen
 
-AI  förslog också att använda lazy loading på alla produktionsbilder men det visade sig inte fungera så bra så jag ändrade så att den första produktionsbilden prioriteras vid laddning
+## AI förslog också att använda lazy loading på alla produktionsbilder men det visade sig inte fungera så bra så jag ändrade så att den första produktionsbilden prioriteras vid laddning
+
+Caching och komprimering
+
+Branch: `perf/caching`
+
+Problem
+
+När jag undersökte hemsidan i DevTools såg jag att HTML, JavaScript, CSS och bilder använde samma cache-inställningar. Det gjorde att webbläsaren laddade ner våra egna resurser på nytt även när de inte hade ändrats.
+
+JavaScript- och CSS-filerna hade inte heller några hashvärden i sina filnamn, vilket gjorde det olämpligt att använda lång cachetid.
+
+Vad jag har gjort
+
+Jag ändrade `vite.config.js` så att JavaScript, CSS och genererade assets får ett hashvärde i sina filnamn. När innehållet i en fil ändras får den automatiskt ett nytt filnamn.
+
+Jag ändrade även cache-inställningarna i `render.yaml`.
+
+HTML använder `no-cache` så att webbläsaren kontrollerar om det finns en ny version av hemsidan.
+
+Versionshanterade assets har en cachetid på ett år eftersom deras filnamn ändras när innehållet ändras.
+
+Bilder har en cachetid på ett dygn eftersom de inte har några hashvärden i sina filnamn.
+
+Jag kontrollerade även komprimering och CDN i DevTools. Render använder redan Brotli för HTML, JavaScript och CSS samt CDN via Cloudflare. Därför behövde jag inte lägga till någon egen lösning för detta.
+
+Ändrade filer
+
+- vite.config.js
+- render.yaml
+
+Resultat före optimering
+
+Vid cold cache på startsidan:
+
+- Antal requests: 18
+- Överförd datamängd: 997 kB
+- Total resursstorlek: 5,6 MB
+
+Vid warm cache laddades fortfarande JavaScript-filen på 731 kB ner på nytt. Även CSS och bilder laddades ner igen.
+
+Resultat efter optimering
+
+Jag körde `npm run build` och kontrollerade att bygget fungerade och att JavaScript- och CSS-filerna fick hashvärden i sina filnamn.
+
+Cache-inställningarna och överförd datamängd behöver kontrolleras efter att ändringarna har publicerats på Render. Gzip behöver också verifieras.
+
+Slutsats
+
+Med de nya cache-inställningarna ska webbläsaren kunna återanvända resurser som inte har ändrats. Detta bör minska mängden data som behöver laddas ner vid återkommande besök och förbättra laddningstiden.
+
+Vi har även konfigurerat Lighthouse genom GitHub Actions så att sidorna analyseras automatiskt efter publicering. Resultaten kommer att användas för att jämföra prestandan före och efter optimeringen.
+
+Här använde jag AI för att hjälpa med att skriva dokumentationen på ett snabbt och bra sätt

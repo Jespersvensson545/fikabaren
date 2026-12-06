@@ -70,12 +70,13 @@ export default function Product() {
                             Innehåller: {product.allergens.join(', ')}
                         </p>
                     )}
-                    <div
+                    <button
+                        type="button"
                         className="btn btn-primary"
                         onClick={() => add(product.id)}
                     >
                         <Icon name="ShoppingBag" size={18} /> Lägg i varukorgen
-                    </div>
+                    </button>
                 </div>
             </div>
 

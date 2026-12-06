@@ -31,12 +31,14 @@ export default function ProductCard({ product, priority = false }) {
                 <p className="card-desc">{product.description}</p>
                 <div className="card-footer">
                     <span className="price">{formatPrice(product.price)}</span>
-                    <div
+                    <button
+                        type="button"
                         className="btn btn-icon"
                         onClick={() => add(product.id)}
+                        aria-label={`Lägg ${product.name} i varukorgen`}
                     >
                         <Icon name="Plus" size={18} />
-                    </div>
+                    </button>
                 </div>
                 <Link to={`/meny/${product.id}`} className="read-more">
                     Läs mer

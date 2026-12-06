@@ -24,7 +24,7 @@ export default function App() {
     <div className="app">
       <PromoBanner />
       <Header />
-      <div className="content">
+      <main className="content">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/meny" element={<Menu />} />
@@ -34,7 +34,7 @@ export default function App() {
           <Route path="/varukorg" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </div>
+      </main>
       <Footer />
       <CookieBanner />
     </div>

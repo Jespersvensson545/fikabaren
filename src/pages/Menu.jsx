@@ -38,6 +38,7 @@ export default function Menu() {
             <div className="filters">
                 <input
                     className="search"
+                    aria-label="Sök bland bakverk och drycker"
                     placeholder="Sök bland bakverk och drycker..."
                     value={input}
                     onChange={(e) => {
@@ -45,7 +46,11 @@ export default function Menu() {
                         updateQuery(e.target.value)
                     }}
                 />
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <select
+                    aria-label="Sortera produkter"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                >
                     <option value="popular">Populärast</option>
                     <option value="price-asc">Pris: lägst först</option>
                     <option value="price-desc">Pris: högst först</option>
@@ -54,13 +59,15 @@ export default function Menu() {
 
             <div className="chips">
                 {['alla', ...Object.keys(categories)].map((c) => (
-                    <div
+                    <button
                         key={c}
+                        type="button"
                         className={`chip ${category === c ? 'chip-active' : ''}`}
                         onClick={() => setCategory(c)}
+                        aria-pressed={category === c}
                     >
                         {c === 'alla' ? 'Alla' : categories[c]}
-                    </div>
+                    </button>
                 ))}
             </div>
 

@@ -2,7 +2,6 @@ Bildoptimering
 
 Branch: `perf/images`
 
-Pull Request: Lägger till länk senare.
 
 Problem
 
@@ -145,4 +144,57 @@ Med de nya cache-inställningarna ska webbläsaren kunna återanvända resurser 
 
 Vi har även konfigurerat Lighthouse genom GitHub Actions så att sidorna analyseras automatiskt efter publicering. Resultaten kommer att användas för att jämföra prestandan före och efter optimeringen.
 
-Här använde jag AI för att hjälpa med att skriva dokumentationen på ett snabbt och bra sätt
+## Här använde jag AI för att hjälpa med att skriva dokumentationen på ett snabbt och bra sätt
+
+## Tillgänglighetsförbättringar (ally/fixes)
+
+Jag började med att testa startsidan, menysidan och Om oss med axe DevTools och Lighthouse för att hitta tillgänglighetsproblem i applikationen.
+
+Totalt hittade axe 129 problem fördelade på de tre sidorna:
+
+- 7 kritiska problem
+- 119 allvarliga problem
+- 3 måttliga problem
+
+Många av problemen handlade om dåliga färgkontraster, saknade beskrivningar på knappar och länkar samt saknade HTML-attribut.
+
+### Ändringar
+
+- Förbättrade färgkontrasterna mellan text och bakgrund.
+- Lade till saknade alt-texter på bilder.
+- Lade till aria-label på knappar, länkar, inputfält och diagram som saknade beskrivningar.
+- Ändrade språkattributet i HTML till svenska.
+- Tog bort begränsningen som förhindrade användaren från att zooma.
+- Lade till synliga fokusmarkeringar vid tangentbordsnavigering.
+- Ersatte klickbara div-element med riktiga button-element.
+- Tog bort ett felaktigt tabIndex som påverkade navigeringsordningen.
+- Lade till ett semantiskt main-element i App.jsx för att identifiera sidornas huvudinnehåll.
+
+### Manuell testning
+
+Jag testade även att navigera genom applikationen med enbart tangentbordet. Under testningen upptäckte jag flera problem som axe inte hade upptäckt.
+
+Det gick bland annat inte att lägga produkter i varukorgen, ändra antal, ta bort produkter eller genomföra en beställning med tangentbordet. Detta berodde på att flera knappar var byggda med klickbara div-element.
+
+Jag ändrade dessa till riktiga button-element så att de går att nå med Tab och aktivera med Enter eller mellanslag.
+
+Jag gjorde även förbättringar på produktsidan och i varukorgen trots att dessa inte ingår i våra tre valda mätsidor.
+
+### Resultat
+
+Efter ändringarna visade axe inga kvarvarande problem på de tre valda sidorna.
+
+De senaste lokala Lighthouse-mätningarna gav följande resultat för Accessibility:
+
+- Startsidan: 100/100
+- Menysidan: 100/100
+- Om oss: 100/100
+
+Samtliga tre sidor uppnår därmed uppgiftens krav på minst 95 i Accessibility vid de lokala mätningarna.
+
+Förbättringarna har gjort applikationen enklare att använda med tangentbord och skärmläsare samt förbättrat läsbarheten genom tydligare färgkontraster.
+
+De slutgiltiga mätningarna kommer att genomföras på den publicerade produktionsversionen på Render.
+
+Här har jag också använt ai för att hjälpa med att skriva dokumenationen eftersom jag tycker att den delar upp allt på ett väldigt bra sätt, jag har även använt ai till hjälpa att bland annat komma ihåg hur många fel det var från början och vilka typer av fel det var så jag inte behövde gå tillbaka och scanna igen och för att förstå problemen som axe och lighthouse rapportarade om och på vissa problem lite förslag på vad som kan orsaka det.
+Jag har själv gjort ändringarna och testat att funkionaliteten och utseendet fortfarande fungerar som tidigare.

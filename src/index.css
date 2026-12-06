@@ -2,11 +2,11 @@
 
 :root {
     --brown: #6b4226;
-    --brown-light: #c7a17a;
+    --brown-light: #8c6444;
     --cream: #f8f1e7;
     --beige: #efe3d0;
     --text: #4a3b30;
-    --muted: #b4a594;
+    --muted: #756555;
     --accent: #e8a87c;
     --white: #fffdf9;
 }
@@ -15,8 +15,13 @@
     box-sizing: border-box;
 }
 
-*:focus {
-    outline: none;
+*:focus-visible {
+    outline: 3px solid #6b4226;
+    outline-offset: 3px;
+}
+
+.footer *:focus-visible {
+    outline-color: var(--white);
 }
 
 html,
@@ -131,7 +136,7 @@ h5 {
     top: -8px;
     right: -10px;
     background: var(--accent);
-    color: white;
+    color: var(--text);
     font-size: 0.7rem;
     border-radius: 999px;
     padding: 0 6px;
@@ -148,7 +153,7 @@ h5 {
 /* ---------- Promo ---------- */
 .promo {
     background: var(--accent);
-    color: white;
+    color: var(--text);
     text-align: center;
     padding: 0.9rem 2.5rem;
     font-size: 0.95rem;
@@ -220,7 +225,7 @@ h5 {
 
 .btn-primary {
     background: var(--accent);
-    color: white;
+    color: var(--text);
 }
 
 .btn-small {
@@ -603,6 +608,9 @@ textarea {
 .remove {
     color: var(--muted);
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
 }
 
 .cart-total {
@@ -620,7 +628,7 @@ textarea {
 
 .footer .muted,
 .footer a {
-    color: #9c7a62;
+    color: #e8d5c2;
 }
 
 .footer-title {
@@ -643,16 +651,16 @@ textarea {
 }
 
 .open {
-    color: #8fb886;
+    color: #c2e0b9;
 }
 
 .closed {
-    color: #d98880;
+    color: #ffd0c9;
 }
 
 .copyright {
     text-align: center;
-    color: #9c7a62;
+    color: #e8d5c2;
     font-size: 0.8rem;
     margin-top: 2rem;
 }

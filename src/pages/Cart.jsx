@@ -42,29 +42,37 @@ export default function Cart() {
                                 />
                                 <div className="cart-name">{product.name}</div>
                                 <div className="qty">
-                                    <div
+                                    <button
+                                        type="button"
                                         className="btn btn-icon"
                                         onClick={() => setQty(id, qty - 1)}
+                                        aria-label={`Minska antal ${product.name}`}
                                     >
                                         <Icon name="Minus" size={16} />
-                                    </div>
+                                    </button>
+
                                     <span>{qty}</span>
-                                    <div
+
+                                    <button
+                                        type="button"
                                         className="btn btn-icon"
                                         onClick={() => setQty(id, qty + 1)}
+                                        aria-label={`Öka antal ${product.name}`}
                                     >
                                         <Icon name="Plus" size={16} />
-                                    </div>
+                                    </button>
                                 </div>
                                 <div className="price">
                                     {formatPrice(qty * product.price)}
                                 </div>
-                                <div
+                                <button
+                                    type="button"
                                     className="remove"
                                     onClick={() => remove(id)}
+                                    aria-label={`Ta bort ${product.name} från varukorgen`}
                                 >
                                     <Icon name="Trash2" size={18} />
-                                </div>
+                                </button>
                             </div>
                         ))}
                     </div>
@@ -72,7 +80,8 @@ export default function Cart() {
                         Totalt:{' '}
                         <span className="price big">{formatPrice(total)}</span>
                     </div>
-                    <div
+                    <button
+                        type="button"
                         className="btn btn-primary"
                         onClick={() => {
                             clear()
@@ -80,7 +89,7 @@ export default function Cart() {
                         }}
                     >
                         Beställ för upphämtning
-                    </div>
+                    </button>
                 </>
             )}
         </div>

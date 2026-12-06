@@ -57,6 +57,7 @@ export default function About() {
             <div className="charts">
                 <div className="chart">
                     <Bar
+                        aria-label="Bakade kanelbullar i tusental: 2019: 42, 2020: 38, 2021: 51, 2022: 64, 2023: 71, 2024: 80, 2025: 92."
                         data={{
                             labels: years,
                             datasets: [
@@ -71,6 +72,7 @@ export default function About() {
                 </div>
                 <div className="chart">
                     <Line
+                        aria-label="Koppar kaffe per dag: 2019: 180, 2020: 120, 2021: 210, 2022: 260, 2023: 300, 2024: 320, 2025: 355."
                         data={{
                             labels: years,
                             datasets: [

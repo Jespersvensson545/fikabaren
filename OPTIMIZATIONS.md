@@ -2,7 +2,6 @@ Bildoptimering
 
 Branch: `perf/images`
 
-
 Problem
 
 Bilderna på hemsidan var väldigt stora och använde PNG och JPG. Bilderna hade högre upplösning än vad som behövdes och alla produktbilder laddades direkt, även de som inte syntes på skärmen.
@@ -198,3 +197,147 @@ De slutgiltiga mätningarna kommer att genomföras på den publicerade produktio
 
 Här har jag också använt ai för att hjälpa med att skriva dokumenationen eftersom jag tycker att den delar upp allt på ett väldigt bra sätt, jag har även använt ai till hjälpa att bland annat komma ihåg hur många fel det var från början och vilka typer av fel det var så jag inte behövde gå tillbaka och scanna igen och för att förstå problemen som axe och lighthouse rapportarade om och på vissa problem lite förslag på vad som kan orsaka det.
 Jag har själv gjort ändringarna och testat att funkionaliteten och utseendet fortfarande fungerar som tidigare.
+
+## CI med GitHub Actions och Lighthouse CI
+
+Branch: `ci/github-actions` (PR #2) och `fix/ci-lockfile` (PR #3)
+
+### Problem
+
+Projektet hade ingen automatisk kontroll av att koden gick att bygga, och inga automatiska prestandamätningar. Det gick alltså inte att se om en ändring gjorde sidan snabbare eller långsammare.
+
+### Vad jag har gjort
+
+Jag skapade två workflows i `.github/workflows/`:
+
+- **`ci.yml`** körs vid varje push och pull request mot `main`. Den installerar beroenden med `npm ci`, kör `npm run build` och sparar `dist` som artefakt. Om bygget misslyckas syns det direkt i PR:en.
+- **`lighthouse.yml`** körs efter varje push till `main`. Den väntar 5 minuter så att Render hinner publicera den nya versionen och kör sedan Lighthouse CI mot startsidan, menysidan och en produktsida (`/meny/kanelbulle`), 5 gånger per sida. Resultaten sparas som artefakt i 90 dagar så att vi har en historik. Den kan även startas manuellt (`workflow_dispatch`) med valfri adress, till exempel baseline-sajten.
+
+Inställningarna för Lighthouse ligger i `lighthouserc.json` (5 körningar, rapporterna sparas i `lhci-reports`).
+
+Jag lade även till `.nvmrc` med Node 24 så att GitHub Actions använder samma Node-version som vi utvecklar med.
+
+### Problem under arbetets gång
+
+Efter att PR #2 hade mergats misslyckades CI-bygget med felet `Missing: @emnapi/core from lock file`. `package-lock.json` saknade några beroenden till Vites byggverktyg (rolldown) för andra plattformar än Windows. `npm ci` är strikt och kräver att låsfilen stämmer exakt. Det räckte inte att köra `npm install`. Jag fick radera `node_modules` och `package-lock.json` och generera en ny låsfil. Därefter fungerade både `npm ci` och bygget. Det fixades i PR #3.
+
+Eftersom PR #2 mergades trots att bygget var rött lärde vi oss att man bör slå på regeln att CI måste vara grön innan man får merga.
+
+### Ändrade filer
+
+- .github/workflows/ci.yml
+- .github/workflows/lighthouse.yml
+- lighthouserc.json
+- .nvmrc
+- .gitignore
+- package-lock.json
+- README.md (länkar till de publicerade sajterna)
+
+### Slutsats
+
+Nu byggs varje ändring automatiskt, och varje deploy till `main` mäts med Lighthouse på tre sidor. Det gör att vi kan jämföra före och efter för varje optimering och upptäcka om något blir sämre.
+
+---
+
+## JavaScript-optimering
+
+Branch: `perf/javascript` (PR #[ ])
+
+### Problem
+
+Huvudfilen för JavaScript var **4 679 kB** (893 kB gzip), och alla besökare laddade hela filen oavsett vilken sida de öppnade. Orsakerna var:
+
+- Minifiering var avstängd i `vite.config.js` (`minify: false`, `cssMinify: false`).
+- Alla ikoner från `lucide-react` importerades med `import *`, vilket stoppar tree shaking. Alla cirka 1 500 ikoner kom med, fast vi bara använder 11.
+- `moment` användes för att formatera datum, och `lodash` för enkla arrayfunktioner.
+- Alla sidor låg i samma fil, även Om oss med Chart.js.
+- `chart.js/auto` importerar alla diagramtyper, fast vi bara använder stapel- och linjediagram.
+- `reviews.json` (1,1 MB, 2 500 recensioner) importerades på startsidan och produktsidan och hamnade i huvudfilen. Startsidan räknade dessutom igenom alla recensioner ord för ord vid **varje rendering** för att hitta favoriterna. Recensionerna visades först efter 0,9 sekunder med `setTimeout`, vilket gjorde att sidan hoppade (CLS).
+- `index.html` laddade jQuery från en CDN och `fikatracker.js` som renderingsblockerande skript. Trackern körde en loop med cirka 9 miljoner beräkningar vid första besöket och satte en spårningscookie innan användaren hade svarat på cookiebannern. Den skickade ingen data någonstans, utan skrev bara till konsolen.
+- `animate.css` (cirka 70 kB) importerades helt, fast bara 2 animationer användes.
+
+### Vad jag har gjort
+
+Jag gjorde en commit per åtgärd så att effekten av varje steg går att mäta.
+
+| Steg | Åtgärd                                                                     | Teknisk motivering                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Tog bort de egna build-inställningarna i `vite.config.js`                  | Vites standardinställningar minifierar JS och CSS, delar upp CSS och ger filerna hashade namn, vilket behövs för den långa cachetiden.                                                                                                                                                                                                                                                                                     |
+| 2    | Importerade bara de 11 ikoner som används från `lucide-react`              | Named imports gör att bundlern kan ta bort oanvända ikoner (tree shaking).                                                                                                                                                                                                                                                                                                                                                 |
+| 3    | Ersatte `moment` med `Intl.DateTimeFormat` och `Intl.RelativeTimeFormat`   | Webbläsaren har inbyggt stöd för datumformat på svenska, så biblioteket behövs inte.                                                                                                                                                                                                                                                                                                                                       |
+| 4    | Ersatte `lodash` med inbyggda metoder (`sort`, `filter`, `reduce`, `find`) | Samma funktion utan extra bibliotek. Debounce på sökningen gjordes med `useRef` och `setTimeout`.                                                                                                                                                                                                                                                                                                                          |
+| 5    | Code splitting per sida med `React.lazy` och `Suspense`                    | Varje sida blir en egen fil som laddas först när den behövs. Startsidan laddas direkt för att inte fördröja LCP.                                                                                                                                                                                                                                                                                                           |
+| 6    | Registrerade bara de Chart.js-delar som används                            | Ersatte `chart.js/auto` med `ChartJS.register(...)` för stapel- och linjediagram.                                                                                                                                                                                                                                                                                                                                          |
+| 7    | Förberäknar recensionsdatan vid bygget                                     | Skriptet `scripts/build-review-data.mjs` körs automatiskt före `dev` och `build` (`predev`/`prebuild`). Det skriver en liten fil, `review-summary.json`, med bara det sidorna visar: antal, favoriter, de 3 senaste recensionerna och betyg plus 5 recensioner per produkt. Det tunga arbetet görs en gång på servern i stället för i varje besökares webbläsare. `setTimeout` togs bort så att recensionerna syns direkt. |
+| 8    | Tog bort jQuery, `fikatracker.js` och `animate.css`                        | Två renderingsblockerande skript och en onödig spårningscookie försvann. De två animationerna ersattes med egna `@keyframes` som bara använder `transform`, så de ger ingen CLS. Animationerna stängs av för användare som har valt minskad rörelse (`prefers-reduced-motion`).                                                                                                                                            |
+
+### Resultat från bygget (`npm run build`)
+
+| Steg                          | Huvud-JS      | gzip         |
+| ----------------------------- | ------------- | ------------ |
+| Före                          | 4 678,75 kB   | 893,24 kB    |
+| 1. Minifiering                | 2 795,26 kB   | 695,80 kB    |
+| 2. Ikoner                     | 1 897,97 kB   | 472,91 kB    |
+| 3. moment → Intl              | 1 597,65 kB   | 394,50 kB    |
+| 4. lodash borttaget           | 1 527,01 kB   | 369,25 kB    |
+| 5. Code splitting             | 1 311,11 kB   | 295,39 kB    |
+| 7. Recensionsdata             | 301,80 kB     | 92,16 kB     |
+| 8. jQuery/tracker/animate.css | **301,65 kB** | **92,10 kB** |
+
+Om oss-sidan ligger i en egen fil, som minskade från 210,17 kB till 177,68 kB (62,17 kB gzip) i steg 6.
+
+| Totalt                     | Före        | Efter     | Minskning |
+| -------------------------- | ----------- | --------- | --------- |
+| Huvud-JS                   | 4 678,75 kB | 301,65 kB | **−94 %** |
+| Huvud-JS gzip              | 893,24 kB   | 92,10 kB  | **−90 %** |
+| CSS                        | 107,59 kB   | 8,18 kB   | **−92 %** |
+| Blockerande externa skript | 2           | 0         |           |
+
+### Resultat från Lighthouse (median av 5 körningar, mobil)
+
+| Sida        | Performance före → efter | LCP före → efter | TBT före → efter | Överförd data före → efter |
+| ----------- | ------------------------ | ---------------- | ---------------- | -------------------------- |
+| Startsidan  | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
+| Menysidan   | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
+| Produktsida | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
+
+### Ändrade filer
+
+- vite.config.js
+- src/components/Icon.jsx
+- src/utils/format.js
+- src/utils/recommendations.js
+- src/context/CartContext.jsx
+- src/App.jsx
+- src/main.jsx
+- src/index.css
+- src/pages/Home.jsx, Menu.jsx, Product.jsx, About.jsx
+- src/components/Hero.jsx, PromoBanner.jsx
+- scripts/build-review-data.mjs (ny)
+- index.html
+- package.json, package-lock.json, .gitignore
+- public/js/fikatracker.js (borttagen)
+
+### Avvägningar
+
+- "Relaterade produkter" på produktsidan visade tidigare tre slumpade produkter från samma kategori (`_.sampleSize`). Nu visas de tre första. Det gör sidan förutsägbar mellan besök och undviker att innehållet ändras vid varje rendering.
+- Recensionerna uppdateras bara när sidan byggs. Det fungerar här eftersom recensionerna ligger i en statisk JSON-fil. Med en riktig databas hade man i stället hämtat dem från ett API.
+
+### Slutsats
+
+Den största effekten kom från tre saker: att slå på minifiering, att få bort oanvänd kod (ikoner, bibliotek) och att flytta den tunga recensionsberäkningen från webbläsaren till bygget. Huvudfilen är nu 94 % mindre, vilket betyder mindre data att ladda ner, mindre JavaScript att tolka på mobilen och mindre energiförbrukning för varje besök.
+
+---
+
+## AI-användning och när AI hade fel
+
+Jag har använt AI (Claude) som stöd för att planera stegen, förklara varför något var långsamt och föreslå kod. Jag har själv gjort ändringarna, byggt, testat i webbläsaren och kontrollerat resultaten. AI hade fel flera gånger, och det var först när jag testade som felen upptäcktes:
+
+1. **Fel Node-version.** AI föreslog `20.19` i `.nvmrc` eftersom det stod i README. Men Node 20 har slutat få säkerhetsuppdateringar, och vår låsfil var skapad med npm 11, som följer med Node 24. Jag ändrade till Node 24. AI påstod också felaktigt att en viss Node 24-version inte fanns, men det visade sig fungera när workflowet kördes.
+2. **Fel webbadress.** AI antog att vår sajt låg på `fikabaren.onrender.com`. Den adressen tillhörde en annan grupp. Den första Lighthouse-körningen mätte alltså fel sajt, och ett viewport-fel som AI pekade ut fanns i deras kod och inte i vår. Jag rättade adressen till vår egen (`fikabaren-3ief.onrender.com`) i README och `lighthouse.yml`. Den första mätningen används inte.
+3. **Lösningen på låsfilsfelet fungerade inte direkt.** AI:s första förslag var att köra `npm install`, men låsfilen ändrades inte och CI fortsatte att misslyckas. Det krävdes att man raderade `node_modules` och `package-lock.json` helt.
+
+Lärdom: AI-förslag måste alltid kontrolleras mot verkligheten, till exempel vilken sajt man faktiskt mäter och vilken version som faktiskt används. Det räcker inte att något ser rimligt ut.
+
+
+Jag använde också ai för att göra en snyggare rapport om vad jag har ändra och hur det har gåt till väga

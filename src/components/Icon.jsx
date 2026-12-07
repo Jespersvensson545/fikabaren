@@ -1,7 +1,34 @@
-import * as Icons from 'lucide-react'
+import {
+    ArrowLeft,
+    AtSign,
+    Camera,
+    Menu,
+    Minus,
+    Plus,
+    ShoppingBag,
+    Star,
+    Trash2,
+    Users,
+    X
+} from 'lucide-react'
 
-// Generisk ikonkomponent så att vi kan skriva <Icon name="Coffee" />
+// Bara de ikoner som faktiskt används. Då kan Vite ta bort resten (tree shaking).
+const icons = {
+    ArrowLeft,
+    AtSign,
+    Camera,
+    Menu,
+    Minus,
+    Plus,
+    ShoppingBag,
+    Star,
+    Trash2,
+    Users,
+    X
+}
+
 export default function Icon({ name, size = 20, ...props }) {
-  const Component = Icons[name] || Icons.HelpCircle
-  return <Component size={size} {...props} />
+    const Component = icons[name]
+    if (!Component) return null
+    return <Component size={size} {...props} />
 }

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import products, { categories } from '../data/products'
-import reviews from '../data/reviews.json'
+import summary from '../data/review-summary.json'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../utils/format'
 import ReviewList from '../components/ReviewList'
@@ -24,16 +24,8 @@ export default function Product() {
     const imageSmall = product.image.replace('.png', '-320.webp')
     const imageLarge = product.image.replace('.png', '-640.webp')
 
-    const productReviews = reviews
-        .filter((r) => r.productId === id)
-        .sort((a, b) => b.date.localeCompare(a.date))
-    const avg = productReviews.length
-        ? Math.round(
-              (productReviews.reduce((sum, r) => sum + r.rating, 0) /
-                  productReviews.length) *
-                  10
-          ) / 10
-        : 0
+    const { avg, count, latest } = summary.byProduct[id]
+
     const related = products
         .filter((p) => p.category === product.category && p.id !== id)
         .slice(0, 3)
@@ -57,8 +49,8 @@ export default function Product() {
                 <div className="product-info">
                     <div className="page-title">{product.name}</div>
                     <div className="muted">
-                        {categories[product.category]} · ★ {avg} (
-                        {productReviews.length} omdömen)
+                        {categories[product.category]} · ★ {avg} ({count}{' '}
+                        omdömen)
                     </div>
                     <p className="product-desc">{product.description}</p>
                     <div className="price big">
@@ -92,7 +84,7 @@ export default function Product() {
 
             <div className="section">
                 <h5>Omdömen</h5>
-                <ReviewList reviews={productReviews.slice(0, 5)} />
+                <ReviewList reviews={latest} />
             </div>
         </div>
     )

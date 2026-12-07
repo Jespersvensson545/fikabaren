@@ -19,8 +19,6 @@ export default function App() {
 
     useEffect(() => {
         window.scrollTo(0, 0)
-        if (window.FikaTracker)
-            window.FikaTracker.track('navigate', { path: location.pathname })
     }, [location.pathname])
 
     return (
@@ -29,15 +27,15 @@ export default function App() {
             <Header />
             <main className="content">
                 <Suspense fallback={<div className="page" aria-busy="true" />}>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/meny" element={<Menu />} />
-                    <Route path="/meny/:id" element={<Product />} />
-                    <Route path="/om-oss" element={<About />} />
-                    <Route path="/kontakt" element={<Contact />} />
-                    <Route path="/varukorg" element={<Cart />} />
-                    <Route path="*" element={<NotFound />} />
-                </Routes>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/meny" element={<Menu />} />
+                        <Route path="/meny/:id" element={<Product />} />
+                        <Route path="/om-oss" element={<About />} />
+                        <Route path="/kontakt" element={<Contact />} />
+                        <Route path="/varukorg" element={<Cart />} />
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
                 </Suspense>
             </main>
             <Footer />

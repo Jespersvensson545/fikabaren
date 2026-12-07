@@ -734,3 +734,38 @@ textarea {
         min-height: 70vh;
     }
 }
+/* Ersätter animate.css (~70 kB) med de två animationer vi använder.
+   Bara transform, ingen opacity, så texten syns direkt och LCP inte fördröjs. */
+.hero-title {
+    animation: slide-up 0.6s ease-out;
+}
+
+.promo {
+    animation: slide-down 0.6s ease-out;
+}
+
+@keyframes slide-up {
+    from {
+        transform: translateY(20px);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes slide-down {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: none;
+    }
+}
+
+/* Respektera användare som har valt minskad rörelse i sitt operativsystem */
+@media (prefers-reduced-motion: reduce) {
+    .hero-title,
+    .promo {
+        animation: none;
+    }
+}

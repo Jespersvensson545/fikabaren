@@ -1,5 +1,4 @@
-import { useCallback, useState } from 'react'
-import _ from 'lodash'
+import { useRef, useState } from 'react'
 import ProductCard from '../components/ProductCard'
 import products, { categories } from '../data/products'
 
@@ -9,24 +8,31 @@ export default function Menu() {
     const [category, setCategory] = useState('alla')
     const [sort, setSort] = useState('popular')
 
-    const updateQuery = useCallback(
-        _.debounce((q) => setQuery(q), 250),
-        []
-    )
+    // Egen debounce: uppdatera sökningen först 250 ms efter att användaren slutat skriva
+    const timer = useRef()
+    const updateQuery = (q) => {
+        clearTimeout(timer.current)
+        timer.current = setTimeout(() => setQuery(q), 250)
+    }
 
+    const q = query.toLowerCase()
     let filtered = products.filter(
         (p) =>
             (category === 'alla' || p.category === category) &&
-            (p.name.toLowerCase().includes(query.toLowerCase()) ||
-                p.description.toLowerCase().includes(query.toLowerCase()))
+            (p.name.toLowerCase().includes(q) ||
+                p.description.toLowerCase().includes(q))
     )
-    if (sort === 'price-asc') filtered = _.sortBy(filtered, 'price')
-    if (sort === 'price-desc') filtered = _.reverse(_.sortBy(filtered, 'price'))
+    if (sort === 'price-asc')
+        filtered = [...filtered].sort((a, b) => a.price - b.price)
+    if (sort === 'price-desc')
+        filtered = [...filtered].sort((a, b) => b.price - a.price)
     if (sort === 'popular')
-        filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
+        filtered = [...filtered].sort((a, b) => b.popular - a.popular)
 
-    const grouped = _.groupBy(filtered, 'category')
-
+    const grouped = filtered.reduce((groups, p) => {
+        ;(groups[p.category] ||= []).push(p)
+        return groups
+    }, {})
     return (
         <div className="page">
             <div className="page-title">Vår meny</div>

@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
-import _ from 'lodash'
 import products, { categories } from '../data/products'
-import reviews from '../data/reviews.json'
+import summary from '../data/review-summary.json'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../utils/format'
 import ReviewList from '../components/ReviewList'
@@ -11,7 +10,7 @@ import Icon from '../components/Icon'
 export default function Product() {
     const { id } = useParams()
     const { add } = useCart()
-    const product = _.find(products, { id })
+    const product = products.find((p) => p.id === id)
 
     if (!product) {
         return (
@@ -25,19 +24,11 @@ export default function Product() {
     const imageSmall = product.image.replace('.png', '-320.webp')
     const imageLarge = product.image.replace('.png', '-640.webp')
 
-    const productReviews = _.orderBy(
-        _.filter(reviews, { productId: id }),
-        ['date'],
-        ['desc']
-    )
-    const avg = _.round(_.meanBy(productReviews, 'rating'), 1)
-    const related = _.sampleSize(
-        _.filter(
-            products,
-            (p) => p.category === product.category && p.id !== id
-        ),
-        3
-    )
+    const { avg, count, latest } = summary.byProduct[id]
+
+    const related = products
+        .filter((p) => p.category === product.category && p.id !== id)
+        .slice(0, 3)
 
     return (
         <div className="page">
@@ -58,8 +49,8 @@ export default function Product() {
                 <div className="product-info">
                     <div className="page-title">{product.name}</div>
                     <div className="muted">
-                        {categories[product.category]} · ★ {avg} (
-                        {productReviews.length} omdömen)
+                        {categories[product.category]} · ★ {avg} ({count}{' '}
+                        omdömen)
                     </div>
                     <p className="product-desc">{product.description}</p>
                     <div className="price big">
@@ -93,7 +84,7 @@ export default function Product() {
 
             <div className="section">
                 <h5>Omdömen</h5>
-                <ReviewList reviews={productReviews.slice(0, 5)} />
+                <ReviewList reviews={latest} />
             </div>
         </div>
     )

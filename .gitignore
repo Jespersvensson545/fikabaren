@@ -2,3 +2,4 @@ node_modules/
 dist/
 .lighthouseci/
 lhci-reports/
+src/data/review-summary.json

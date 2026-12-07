@@ -1,5 +1,29 @@
 import { Bar, Line } from 'react-chartjs-2'
-import 'chart.js/auto'
+import {
+    Chart as ChartJS,
+    BarController,
+    BarElement,
+    LineController,
+    LineElement,
+    PointElement,
+    CategoryScale,
+    LinearScale,
+    Legend,
+    Tooltip
+} from 'chart.js'
+
+// Registrera bara det som stapel- och linjediagrammet behöver, i stället för chart.js/auto
+ChartJS.register(
+    BarController,
+    BarElement,
+    LineController,
+    LineElement,
+    PointElement,
+    CategoryScale,
+    LinearScale,
+    Legend,
+    Tooltip
+)
 
 const team = [
     {

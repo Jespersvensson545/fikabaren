@@ -17,7 +17,7 @@ export default function Hero() {
             />
 
             <div className="hero-overlay">
-                <div className="hero-title animate__animated animate__fadeInUp">
+                <div className="hero-title">
                     Välkommen till Fikabaren
                 </div>
                 <p className="hero-text">

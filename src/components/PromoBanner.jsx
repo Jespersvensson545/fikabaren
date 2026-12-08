@@ -1,20 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 export default function PromoBanner() {
-  const [visible, setVisible] = useState(false)
+    // Visas direkt i stället för efter 1,8 s, så att sidan inte hoppar (CLS)
+    const [visible, setVisible] = useState(true)
 
-  useEffect(() => {
-    // Hämta veckans erbjudande (simulerad fördröjning från CMS)
-    const t = setTimeout(() => setVisible(true), 1800)
-    return () => clearTimeout(t)
-  }, [])
+    if (!visible) return null
 
-  if (!visible) return null
-
-  return (
-    <div className="promo">
-      <span>☕ Veckans erbjudande: Kaffe + kanelbulle för 59 kr! Gäller t.o.m. söndag.</span>
-      <span className="promo-close" onClick={() => setVisible(false)}>✕</span>
-    </div>
-  )
+    return (
+        <div className="promo">
+            <span>
+                ☕ Veckans erbjudande: Kaffe + kanelbulle för 59 kr! Gäller
+                t.o.m. söndag.
+            </span>
+            <button
+                type="button"
+                className="promo-close"
+                aria-label="Stäng erbjudandet"
+                onClick={() => setVisible(false)}
+            >
+                ✕
+            </button>
+        </div>
+    )
 }

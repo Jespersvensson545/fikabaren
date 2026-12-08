@@ -241,7 +241,7 @@ Nu byggs varje ändring automatiskt, och varje deploy till `main` mäts med Ligh
 
 ## JavaScript-optimering
 
-Branch: `perf/javascript` (PR #[ ])
+Branch: `perf/javascript` (PR #6)
 
 ### Problem
 
@@ -326,6 +326,55 @@ Om oss-sidan ligger i en egen fil, som minskade från 210,17 kB till 177,68 kB (
 ### Slutsats
 
 Den största effekten kom från tre saker: att slå på minifiering, att få bort oanvänd kod (ikoner, bibliotek) och att flytta den tunga recensionsberäkningen från webbläsaren till bygget. Huvudfilen är nu 94 % mindre, vilket betyder mindre data att ladda ner, mindre JavaScript att tolka på mobilen och mindre energiförbrukning för varje besök.
+
+---
+
+## Rendering och typsnitt
+
+Branch: `perf/rendering-fonts`
+
+### Problem
+
+- `index.html` hämtade 4 typsnitt i 17 vikter från Google Fonts, och `index.css` hämtade ytterligare 2 typsnitt i 10 vikter med `@import`. Sajten använder bara 3 typsnitt i 6 vikter.
+- `@import` hade `display=block`, vilket gör texten osynlig tills typsnitten har laddats.
+- Typsnitts-CSS:en från Google blockerade renderingen och krävde anslutningar till två extra domäner.
+- Kampanjbannern visades först efter 1,8 sekunder och tryckte då ner hela sidan (CLS). Stängknappen var en `<span>` som inte gick att nå med tangentbordet.
+
+### Vad jag har gjort
+
+- Självhostade typsnitten med Fontsource (`@fontsource/lato`, `playfair-display`, `pacifico`), så att de kommer med i vårt eget bygge med hashade filnamn och lång cachetid.
+- Importerade bara de vikter som används: Lato 400, 400 kursiv och 700, Playfair Display 400 och 700, Pacifico 400.
+- Importerade bara teckenuppsättningen `latin`, som innehåller å, ä och ö.
+- Fontsource använder `font-display: swap`, så att texten visas direkt med ett reservtypsnitt.
+- Tog bort Google Fonts-länken i `index.html` och `@import` i `index.css`.
+- Kampanjbannern visas direkt i stället för efter 1,8 sekunder.
+- Stängknappen i bannern blev en `<button>` med `aria-label`.
+
+### Problem under arbetets gång
+
+Första gången importerade jag hela typsnittspaketen. Då kom alla teckenuppsättningar med (kyrilliska, vietnamesiska med flera), och CSS-filen växte från 8,18 kB till 30,60 kB, eftersom Vite bäddade in små typsnittsfiler som base64 direkt i CSS:en. När jag bytte till bara `latin` blev CSS:en 9,42 kB, och antalet typsnittsfiler minskade från cirka 35 till 12.
+
+### Ändrade filer
+
+- index.html
+- src/main.jsx
+- src/index.css
+- src/components/PromoBanner.jsx
+- package.json, package-lock.json
+
+### Resultat
+
+| | Före | Efter |
+|---|---|---|
+| Typsnitt/vikter | 6 typsnitt, 27 vikter | 3 typsnitt, 6 vikter |
+| Externa domäner för typsnitt | 2 | 0 |
+| Renderingsblockerande typsnitts-CSS | 2 | 0 |
+| `font-display` | `block` | `swap` |
+| Kampanjbannern | Efter 1,8 s | Direkt |
+
+### Slutsats
+
+Texten syns direkt utan att vänta på externa servrar, och sidan hoppar inte längre när bannern dyker upp.
 
 ---
 

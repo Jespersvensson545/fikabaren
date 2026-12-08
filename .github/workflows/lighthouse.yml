@@ -2,7 +2,7 @@ name: Lighthouse
 
 on:
   push:
-    branches: [main]
+    branches: [main, ops/monitoring]
   workflow_dispatch:
     inputs:
       site:
@@ -31,6 +31,7 @@ jobs:
             --url="$SITE/" \
             --url="$SITE/meny" \
             --url="$SITE/meny/kanelbulle"
+            npx --yes @lhci/cli@0.15.x assert
           npx --yes @lhci/cli@0.15.x upload
 
       - name: Spara rapporterna

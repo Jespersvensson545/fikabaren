@@ -1,4 +1,25 @@
-Bildoptimering
+# Optimeringar
+
+## Sammanfattning av resultaten
+
+Mätt med Lighthouse, mobilprofil, median av 5 körningar per sida. "Före" är baseline-sajten och "efter" är den publicerade produktionsversionen. Metod och alla mätvärden finns i [`reports/`](reports/README.md).
+
+| Sida | Performance | LCP | Överförd data | Accessibility | Axe-fel (element) |
+|---|---|---|---|---|---|
+| Startsidan | 52 → 96 | 14,0 s → 1,8 s | 4 324 → 323 KiB | 42 → 100 | 68 → 0 |
+| Menysidan | 67 → 94 | 6,4 s → 1,8 s | 2 224 → 256 KiB | 41 → 100 | 87 → 0 |
+| Om oss | 56 → 91 | 6,8 s → 2,1 s | 1 329 → 295 KiB | 50 → 100 | 28 → 0 |
+
+Vid återbesök (warm cache) hämtas cirka 93 % av filerna från webbläsarens cache på produktion och ingen data överförs utöver HTML-kontrollen. På baseline laddas allt ner igen, eftersom inget cachas.
+
+| Mål | Resultat | Uppfyllt |
+|---|---|---|
+| Startsidans Performance +20 poäng eller minst 90 | 52 → 96 (+44) | ✅ |
+| LCP −30 % | −87 / −72 / −69 % | ✅ |
+| Överförd data −30 % | −93 / −88 / −78 % | ✅ |
+| Accessibility minst 95 på alla mätta sidor | 100 / 100 / 100 | ✅ |
+
+## Bildoptimering
 
 Branch: `perf/images`
 

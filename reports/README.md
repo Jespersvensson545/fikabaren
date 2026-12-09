@@ -20,13 +20,12 @@ Två körningar med warm cache på baseline (startsidan och Om oss) misslyckades
 
 ## Filer
 
-| Mapp | Innehåll |
+| Fil | Innehåll |
 |---|---|
-| `cold-baseline/` | Lighthouse-rapport (HTML) för medianen per sida, baseline, första besök |
-| `cold-produktion/` | Samma för produktion, första besök |
-| `warm-baseline/` | Baseline, återbesök |
-| `warm-produktion/` | Produktion, återbesök |
-| `results.json` | Alla 60 körningar och medianerna |
+| `README.md` | Metod, medianer och jämförelse |
+| `results.json` | Mätvärdena för alla 60 körningar och medianen per sida, läge och sajt |
+
+Lighthouse-rapporterna från de automatiska mätningarna sparas också som artefakter i GitHub Actions (workflowet Lighthouse) i 90 dagar.
 
 ## Första besök (cold cache)
 

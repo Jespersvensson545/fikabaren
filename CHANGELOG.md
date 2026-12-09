@@ -6,6 +6,13 @@
 
 ## v0.2.0
 
+### CI/CD
+
+- Lagt till GitHub Actions som installerar beroenden och bygger applikationen vid push och pull request.
+- Lagt till Lighthouse CI som mäter den publicerade sajten efter deploy (3 sidor × 5 körningar) och sparar rapporterna i 90 dagar.
+- Lagt till .nvmrc med Node 24.
+- Rättat en ofullständig package-lock.json som gjorde att npm ci misslyckades.
+
 ### Bildoptimering
 
 - Konverterat bilder från PNG och JPG till WebP.
@@ -36,6 +43,24 @@
 
 ## v1.0.0
 
+### JavaScript
+
+- Slagit på minifiering genom att använda Vites standardinställningar.
+- Importerat bara de lucide-ikoner som används (tree shaking).
+- Ersatt moment med Intl och lodash med inbyggda array-metoder.
+- Code splitting per sida med React.lazy.
+- Registrerat bara de Chart.js-delar som används.
+- Förberäknat recensionsdatan vid bygget i stället för att bundla 1,1 MB JSON.
+- Tagit bort jQuery, fikatracker.js och animate.css.
+- Huvudfilen för JavaScript minskade från 4 679 kB till 302 kB (−94 %).
+
+### Rendering och typsnitt
+
+- Självhostat typsnitten med Fontsource och font-display: swap.
+- Tagit bort renderingsblockerande Google Fonts.
+- Laddar bara de vikter och tecken som används.
+- Kampanjbannern visas direkt i stället för efter 1,8 s (CLS).
+
 ### Monitoring
 
 - Lagt till gränsvärden för Performance, Accessibility, LCP, TBT och CLS i Lighthouse CI.
@@ -43,3 +68,5 @@
 - Konfigurerat varningar när gränsvärdena inte uppnås.
 - Uppdaterat automatiska mätningar för startsidan, menysidan och Om oss.
 - Testat monitoring i GitHub Actions.
+- Lighthouse körs automatiskt varje dag (schedule) för återkommande mätningar.
+- Rättat assert-steget så att gränsvärdena faktiskt kontrolleras.

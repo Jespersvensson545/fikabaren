@@ -211,7 +211,7 @@ Projektet hade ingen automatisk kontroll av att koden gick att bygga, och inga a
 Jag skapade två workflows i `.github/workflows/`:
 
 - **`ci.yml`** körs vid varje push och pull request mot `main`. Den installerar beroenden med `npm ci`, kör `npm run build` och sparar `dist` som artefakt. Om bygget misslyckas syns det direkt i PR:en.
-- **`lighthouse.yml`** körs efter varje push till `main`. Den väntar 5 minuter så att Render hinner publicera den nya versionen och kör sedan Lighthouse CI mot startsidan, menysidan och en produktsida (`/meny/kanelbulle`), 5 gånger per sida. Resultaten sparas som artefakt i 90 dagar så att vi har en historik. Den kan även startas manuellt (`workflow_dispatch`) med valfri adress, till exempel baseline-sajten.
+- **`lighthouse.yml`** körs efter varje push till `main` och dessutom automatiskt varje dag kl. 06.00 UTC (`schedule`). Vid push väntar den 5 minuter så att Render hinner publicera den nya versionen. Den kör Lighthouse CI mot startsidan, menysidan och Om oss (`/om-oss`), 5 gånger per sida, och kontrollerar resultaten mot gränsvärdena i `lighthouserc.json` (`assert`). Resultaten sparas som artefakt i 90 dagar så att vi har en historik. Den kan även startas manuellt (`workflow_dispatch`) med valfri adress, till exempel baseline-sajten.
 
 Inställningarna för Lighthouse ligger i `lighthouserc.json` (5 körningar, rapporterna sparas i `lhci-reports`).
 
@@ -222,6 +222,8 @@ Jag lade även till `.nvmrc` med Node 24 så att GitHub Actions använder samma 
 Efter att PR #2 hade mergats misslyckades CI-bygget med felet `Missing: @emnapi/core from lock file`. `package-lock.json` saknade några beroenden till Vites byggverktyg (rolldown) för andra plattformar än Windows. `npm ci` är strikt och kräver att låsfilen stämmer exakt. Det räckte inte att köra `npm install`. Jag fick radera `node_modules` och `package-lock.json` och generera en ny låsfil. Därefter fungerade både `npm ci` och bygget. Det fixades i PR #3.
 
 Eftersom PR #2 mergades trots att bygget var rött lärde vi oss att man bör slå på regeln att CI måste vara grön innan man får merga.
+
+Senare upptäckte jag att `assert`-steget aldrig kördes. Raden före slutade med `\`, så `npx ... assert` blev en del av `collect`-kommandot i stället för ett eget kommando. Körningen blev ändå grön, så felet syntes inte. Jag tog bort `\` och lade samtidigt till ett dagligt schema så att mätningarna blir återkommande.
 
 ### Ändrade filer
 
@@ -299,7 +301,7 @@ Om oss-sidan ligger i en egen fil, som minskade från 210,17 kB till 177,68 kB (
 | ----------- | ------------------------ | ---------------- | ---------------- | -------------------------- |
 | Startsidan  | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
 | Menysidan   | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
-| Produktsida | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
+| Om oss      | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
 
 ### Ändrade filer
 
@@ -331,7 +333,7 @@ Den största effekten kom från tre saker: att slå på minifiering, att få bor
 
 ## Rendering och typsnitt
 
-Branch: `perf/rendering-fonts`
+Branch: `perf/rendering-fonts` (PR #7)
 
 ### Problem
 
@@ -388,9 +390,9 @@ Jag har använt AI (Claude) som stöd för att planera stegen, förklara varför
 
 Lärdom: AI-förslag måste alltid kontrolleras mot verkligheten, till exempel vilken sajt man faktiskt mäter och vilken version som faktiskt används. Det räcker inte att något ser rimligt ut.
 
-## Jag använde också ai för att göra en snyggare rapport om vad jag har ändra och hur det har gåt till väga
+ Jag använde också ai för att göra en snyggare rapport om vad jag har ändra och hur det har gåt till väga
 
-Monitoring (ops/monitoring)
+## Monitoring (ops/monitoring)
 
 För att kunna följa applikationens prestanda och tillgänglighet över tid har jag vidareutvecklat den befintliga Lighthouse-konfigurationen i GitHub Actions.
 

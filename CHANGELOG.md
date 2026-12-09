@@ -60,6 +60,7 @@
 - Tagit bort renderingsblockerande Google Fonts.
 - Laddar bara de vikter och tecken som används.
 - Kampanjbannern visas direkt i stället för efter 1,8 s (CLS).
+- Platshållaren medan en sida laddas tar upp hela skärmen så att sidfoten inte hoppar (CLS på menysidan).
 
 ### Monitoring
 
@@ -70,3 +71,8 @@
 - Testat monitoring i GitHub Actions.
 - Lighthouse körs automatiskt varje dag (schedule) för återkommande mätningar.
 - Rättat assert-steget så att gränsvärdena faktiskt kontrolleras.
+
+### Mätningar
+
+- Mätrapporter för baseline och produktion i /reports (3 sidor × 5 körningar, cold och warm cache).
+- Samtliga prestandamål uppnådda: startsidans Performance 52 → 96, LCP −69 till −87 %, överförd data −78 till −93 %, Accessibility 100 på alla sidor.

@@ -1,0 +1,134 @@
+{
+  "cold/baseline/start": {
+    "url": "https://fikabaren-baseline-pic6.onrender.com/",
+    "median": {"performance":52,"accessibility":42,"fcpMs":2045,"lcpMs":14042,"tbtMs":809,"cls":0.085,"ttfbMs":22,"transferKiB":4324,"requests":28,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":68},
+    "runs": [
+      {"performance":49,"accessibility":42,"fcpMs":2378,"lcpMs":14359,"tbtMs":857,"cls":0.085,"ttfbMs":24,"transferKiB":4325,"requests":28,"jsTransferKiB":784,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":68},
+      {"performance":52,"accessibility":42,"fcpMs":2039,"lcpMs":14040,"tbtMs":809,"cls":0.085,"ttfbMs":27,"transferKiB":4324,"requests":28,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":68},
+      {"performance":51,"accessibility":42,"fcpMs":2039,"lcpMs":14039,"tbtMs":843,"cls":0.085,"ttfbMs":22,"transferKiB":4323,"requests":28,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":68},
+      {"performance":52,"accessibility":42,"fcpMs":2045,"lcpMs":14042,"tbtMs":786,"cls":0.085,"ttfbMs":18,"transferKiB":4323,"requests":28,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":68},
+      {"performance":56,"accessibility":42,"fcpMs":2152,"lcpMs":14081,"tbtMs":580,"cls":0.085,"ttfbMs":12,"transferKiB":4324,"requests":28,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":68}
+    ]
+  },
+  "cold/baseline/meny": {
+    "url": "https://fikabaren-baseline-pic6.onrender.com/meny",
+    "median": {"performance":67,"accessibility":41,"fcpMs":2060,"lcpMs":6400,"tbtMs":285,"cls":0.085,"ttfbMs":22,"transferKiB":2224,"requests":25,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":87},
+    "runs": [
+      {"performance":52,"accessibility":41,"fcpMs":2060,"lcpMs":6400,"tbtMs":910,"cls":0.085,"ttfbMs":275,"transferKiB":2224,"requests":25,"jsTransferKiB":784,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":67,"accessibility":41,"fcpMs":2118,"lcpMs":6402,"tbtMs":285,"cls":0.085,"ttfbMs":22,"transferKiB":2224,"requests":25,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":67,"accessibility":41,"fcpMs":2167,"lcpMs":6427,"tbtMs":309,"cls":0.085,"ttfbMs":21,"transferKiB":2224,"requests":25,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":69,"accessibility":41,"fcpMs":2047,"lcpMs":6394,"tbtMs":267,"cls":0.085,"ttfbMs":16,"transferKiB":2224,"requests":25,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":69,"accessibility":41,"fcpMs":2049,"lcpMs":6395,"tbtMs":258,"cls":0.085,"ttfbMs":23,"transferKiB":2224,"requests":25,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":8,"axeFailedElements":87}
+    ]
+  },
+  "cold/baseline/om-oss": {
+    "url": "https://fikabaren-baseline-pic6.onrender.com/om-oss",
+    "median": {"performance":56,"accessibility":50,"fcpMs":5481,"lcpMs":6766,"tbtMs":276,"cls":0.085,"ttfbMs":14,"transferKiB":1329,"requests":18,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":7,"axeFailedElements":28},
+    "runs": [
+      {"performance":52,"accessibility":50,"fcpMs":5547,"lcpMs":6775,"tbtMs":378,"cls":0.085,"ttfbMs":253,"transferKiB":1330,"requests":18,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":7,"axeFailedElements":28},
+      {"performance":67,"accessibility":50,"fcpMs":2098,"lcpMs":6840,"tbtMs":267,"cls":0.085,"ttfbMs":18,"transferKiB":1329,"requests":18,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":7,"axeFailedElements":28},
+      {"performance":56,"accessibility":50,"fcpMs":5481,"lcpMs":6766,"tbtMs":256,"cls":0.085,"ttfbMs":14,"transferKiB":1329,"requests":18,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":7,"axeFailedElements":28},
+      {"performance":55,"accessibility":50,"fcpMs":5507,"lcpMs":6764,"tbtMs":276,"cls":0.085,"ttfbMs":12,"transferKiB":1329,"requests":18,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":7,"axeFailedElements":28},
+      {"performance":67,"accessibility":50,"fcpMs":2043,"lcpMs":6763,"tbtMs":284,"cls":0.085,"ttfbMs":12,"transferKiB":1329,"requests":18,"jsTransferKiB":783,"jsUncompressedKiB":5123,"cachedRequests":0,"axeFailedRules":7,"axeFailedElements":28}
+    ]
+  },
+  "cold/produktion/start": {
+    "url": "https://fikabaren-3ief.onrender.com/",
+    "median": {"performance":96,"accessibility":100,"fcpMs":935,"lcpMs":1760,"tbtMs":225,"cls":0.002,"ttfbMs":19,"transferKiB":323,"requests":18,"jsTransferKiB":91,"jsUncompressedKiB":295,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+    "runs": [
+      {"performance":94,"accessibility":100,"fcpMs":1115,"lcpMs":2165,"tbtMs":242,"cls":0,"ttfbMs":182,"transferKiB":342,"requests":18,"jsTransferKiB":91,"jsUncompressedKiB":295,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":96,"accessibility":100,"fcpMs":935,"lcpMs":1760,"tbtMs":225,"cls":0.001,"ttfbMs":19,"transferKiB":323,"requests":18,"jsTransferKiB":91,"jsUncompressedKiB":295,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":99,"accessibility":100,"fcpMs":921,"lcpMs":1596,"tbtMs":118,"cls":0.002,"ttfbMs":16,"transferKiB":323,"requests":18,"jsTransferKiB":91,"jsUncompressedKiB":295,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":96,"accessibility":100,"fcpMs":940,"lcpMs":1765,"tbtMs":238,"cls":0.002,"ttfbMs":19,"transferKiB":323,"requests":18,"jsTransferKiB":91,"jsUncompressedKiB":295,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":99,"accessibility":100,"fcpMs":932,"lcpMs":1757,"tbtMs":137,"cls":0.002,"ttfbMs":10,"transferKiB":323,"requests":18,"jsTransferKiB":91,"jsUncompressedKiB":295,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0}
+    ]
+  },
+  "cold/produktion/meny": {
+    "url": "https://fikabaren-3ief.onrender.com/meny",
+    "median": {"performance":94,"accessibility":100,"fcpMs":919,"lcpMs":1819,"tbtMs":135,"cls":0.132,"ttfbMs":24,"transferKiB":256,"requests":16,"jsTransferKiB":92,"jsUncompressedKiB":297,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+    "runs": [
+      {"performance":77,"accessibility":100,"fcpMs":924,"lcpMs":1899,"tbtMs":727,"cls":0.132,"ttfbMs":183,"transferKiB":256,"requests":16,"jsTransferKiB":92,"jsUncompressedKiB":297,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":97,"accessibility":100,"fcpMs":919,"lcpMs":1819,"tbtMs":182,"cls":0.001,"ttfbMs":22,"transferKiB":256,"requests":16,"jsTransferKiB":92,"jsUncompressedKiB":297,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":94,"accessibility":100,"fcpMs":917,"lcpMs":1817,"tbtMs":103,"cls":0.132,"ttfbMs":15,"transferKiB":256,"requests":16,"jsTransferKiB":92,"jsUncompressedKiB":297,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":94,"accessibility":100,"fcpMs":919,"lcpMs":1819,"tbtMs":68,"cls":0.132,"ttfbMs":24,"transferKiB":256,"requests":16,"jsTransferKiB":92,"jsUncompressedKiB":297,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":98,"accessibility":100,"fcpMs":918,"lcpMs":1818,"tbtMs":135,"cls":0,"ttfbMs":24,"transferKiB":256,"requests":16,"jsTransferKiB":92,"jsUncompressedKiB":297,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0}
+    ]
+  },
+  "cold/produktion/om-oss": {
+    "url": "https://fikabaren-3ief.onrender.com/om-oss",
+    "median": {"performance":91,"accessibility":100,"fcpMs":920,"lcpMs":2077,"tbtMs":353,"cls":0,"ttfbMs":43,"transferKiB":295,"requests":15,"jsTransferKiB":153,"jsUncompressedKiB":468,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+    "runs": [
+      {"performance":69,"accessibility":100,"fcpMs":949,"lcpMs":2112,"tbtMs":1369,"cls":0.132,"ttfbMs":209,"transferKiB":295,"requests":15,"jsTransferKiB":153,"jsUncompressedKiB":468,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":91,"accessibility":100,"fcpMs":922,"lcpMs":2056,"tbtMs":353,"cls":0,"ttfbMs":33,"transferKiB":295,"requests":15,"jsTransferKiB":153,"jsUncompressedKiB":468,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":90,"accessibility":100,"fcpMs":920,"lcpMs":2077,"tbtMs":380,"cls":0,"ttfbMs":70,"transferKiB":295,"requests":15,"jsTransferKiB":153,"jsUncompressedKiB":468,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":94,"accessibility":100,"fcpMs":916,"lcpMs":2050,"tbtMs":272,"cls":0,"ttfbMs":22,"transferKiB":295,"requests":15,"jsTransferKiB":153,"jsUncompressedKiB":468,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":96,"accessibility":100,"fcpMs":920,"lcpMs":2082,"tbtMs":201,"cls":0,"ttfbMs":43,"transferKiB":295,"requests":15,"jsTransferKiB":153,"jsUncompressedKiB":468,"cachedRequests":0,"axeFailedRules":0,"axeFailedElements":0}
+    ]
+  },
+  "warm/baseline/start": {
+    "url": "https://fikabaren-baseline-pic6.onrender.com/",
+    "median": {"performance":48,"accessibility":42,"fcpMs":952,"lcpMs":12693,"tbtMs":1526,"cls":0.085,"ttfbMs":13,"transferKiB":4117,"requests":27,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":9,"axeFailedRules":8,"axeFailedElements":68},
+    "runs": [
+      {"performance":45,"accessibility":42,"fcpMs":1065,"lcpMs":12693,"tbtMs":1940,"cls":0.085,"ttfbMs":13,"transferKiB":4117,"requests":27,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":9,"axeFailedRules":8,"axeFailedElements":68},
+      {"performance":47,"accessibility":42,"fcpMs":928,"lcpMs":12694,"tbtMs":1526,"cls":0.085,"ttfbMs":12,"transferKiB":4117,"requests":27,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":9,"axeFailedRules":8,"axeFailedElements":68},
+      {"failed":true},
+      {"performance":48,"accessibility":42,"fcpMs":947,"lcpMs":12693,"tbtMs":1330,"cls":0.085,"ttfbMs":13,"transferKiB":4117,"requests":27,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":9,"axeFailedRules":8,"axeFailedElements":68},
+      {"performance":48,"accessibility":42,"fcpMs":952,"lcpMs":12692,"tbtMs":1287,"cls":0.085,"ttfbMs":14,"transferKiB":4117,"requests":27,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":9,"axeFailedRules":8,"axeFailedElements":68}
+    ]
+  },
+  "warm/baseline/meny": {
+    "url": "https://fikabaren-baseline-pic6.onrender.com/meny",
+    "median": {"performance":60,"accessibility":41,"fcpMs":931,"lcpMs":5194,"tbtMs":808,"cls":0.085,"ttfbMs":12,"transferKiB":2054,"requests":24,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":8,"axeFailedElements":87},
+    "runs": [
+      {"performance":62,"accessibility":41,"fcpMs":1001,"lcpMs":5192,"tbtMs":681,"cls":0.085,"ttfbMs":18,"transferKiB":2054,"requests":24,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":51,"accessibility":41,"fcpMs":1346,"lcpMs":5334,"tbtMs":1817,"cls":0.086,"ttfbMs":12,"transferKiB":2054,"requests":24,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":63,"accessibility":41,"fcpMs":925,"lcpMs":5191,"tbtMs":639,"cls":0.085,"ttfbMs":12,"transferKiB":2054,"requests":24,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":60,"accessibility":41,"fcpMs":928,"lcpMs":5194,"tbtMs":808,"cls":0.085,"ttfbMs":12,"transferKiB":2054,"requests":24,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":8,"axeFailedElements":87},
+      {"performance":59,"accessibility":41,"fcpMs":931,"lcpMs":5197,"tbtMs":853,"cls":0.085,"ttfbMs":11,"transferKiB":2054,"requests":24,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":8,"axeFailedElements":87}
+    ]
+  },
+  "warm/baseline/om-oss": {
+    "url": "https://fikabaren-baseline-pic6.onrender.com/om-oss",
+    "median": {"performance":60,"accessibility":50,"fcpMs":1059,"lcpMs":5567,"tbtMs":694,"cls":0.085,"ttfbMs":13,"transferKiB":1159,"requests":17,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":7,"axeFailedElements":28},
+    "runs": [
+      {"performance":60,"accessibility":50,"fcpMs":926,"lcpMs":5567,"tbtMs":694,"cls":0.085,"ttfbMs":25,"transferKiB":1159,"requests":17,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":7,"axeFailedElements":28},
+      {"performance":57,"accessibility":50,"fcpMs":4604,"lcpMs":5566,"tbtMs":389,"cls":0.085,"ttfbMs":13,"transferKiB":1159,"requests":17,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":7,"axeFailedElements":28},
+      {"failed":true},
+      {"performance":51,"accessibility":50,"fcpMs":960,"lcpMs":5570,"tbtMs":1609,"cls":0.085,"ttfbMs":13,"transferKiB":1159,"requests":17,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":7,"axeFailedElements":28},
+      {"performance":61,"accessibility":50,"fcpMs":1059,"lcpMs":5566,"tbtMs":645,"cls":0.085,"ttfbMs":13,"transferKiB":1159,"requests":17,"jsTransferKiB":715,"jsUncompressedKiB":5123,"cachedRequests":7,"axeFailedRules":7,"axeFailedElements":28}
+    ]
+  },
+  "warm/produktion/start": {
+    "url": "https://fikabaren-3ief.onrender.com/",
+    "median": {"performance":86,"accessibility":100,"fcpMs":786,"lcpMs":889,"tbtMs":565,"cls":0,"ttfbMs":13,"transferKiB":0,"requests":17,"jsTransferKiB":0,"jsUncompressedKiB":295,"cachedRequests":16,"axeFailedRules":0,"axeFailedElements":0},
+    "runs": [
+      {"performance":77,"accessibility":100,"fcpMs":786,"lcpMs":889,"tbtMs":1053,"cls":0,"ttfbMs":19,"transferKiB":0,"requests":17,"jsTransferKiB":0,"jsUncompressedKiB":295,"cachedRequests":16,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":93,"accessibility":100,"fcpMs":762,"lcpMs":843,"tbtMs":312,"cls":0,"ttfbMs":12,"transferKiB":0,"requests":17,"jsTransferKiB":0,"jsUncompressedKiB":295,"cachedRequests":16,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":86,"accessibility":100,"fcpMs":823,"lcpMs":911,"tbtMs":565,"cls":0,"ttfbMs":14,"transferKiB":0,"requests":17,"jsTransferKiB":0,"jsUncompressedKiB":295,"cachedRequests":16,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":94,"accessibility":100,"fcpMs":770,"lcpMs":848,"tbtMs":291,"cls":0,"ttfbMs":11,"transferKiB":0,"requests":17,"jsTransferKiB":0,"jsUncompressedKiB":295,"cachedRequests":16,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":78,"accessibility":100,"fcpMs":1213,"lcpMs":1485,"tbtMs":1035,"cls":0,"ttfbMs":13,"transferKiB":0,"requests":17,"jsTransferKiB":0,"jsUncompressedKiB":295,"cachedRequests":16,"axeFailedRules":0,"axeFailedElements":0}
+    ]
+  },
+  "warm/produktion/meny": {
+    "url": "https://fikabaren-3ief.onrender.com/meny",
+    "median": {"performance":95,"accessibility":100,"fcpMs":763,"lcpMs":959,"tbtMs":90,"cls":0.133,"ttfbMs":17,"transferKiB":0,"requests":15,"jsTransferKiB":0,"jsUncompressedKiB":297,"cachedRequests":14,"axeFailedRules":0,"axeFailedElements":0},
+    "runs": [
+      {"performance":95,"accessibility":100,"fcpMs":762,"lcpMs":1110,"tbtMs":255,"cls":0,"ttfbMs":19,"transferKiB":0,"requests":15,"jsTransferKiB":0,"jsUncompressedKiB":297,"cachedRequests":14,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":95,"accessibility":100,"fcpMs":760,"lcpMs":959,"tbtMs":90,"cls":0.133,"ttfbMs":13,"transferKiB":0,"requests":15,"jsTransferKiB":0,"jsUncompressedKiB":297,"cachedRequests":14,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":97,"accessibility":100,"fcpMs":763,"lcpMs":985,"tbtMs":195,"cls":0,"ttfbMs":26,"transferKiB":0,"requests":15,"jsTransferKiB":0,"jsUncompressedKiB":297,"cachedRequests":14,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":95,"accessibility":100,"fcpMs":772,"lcpMs":889,"tbtMs":77,"cls":0.133,"ttfbMs":13,"transferKiB":0,"requests":15,"jsTransferKiB":0,"jsUncompressedKiB":297,"cachedRequests":14,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":95,"accessibility":100,"fcpMs":775,"lcpMs":945,"tbtMs":85,"cls":0.133,"ttfbMs":17,"transferKiB":0,"requests":15,"jsTransferKiB":0,"jsUncompressedKiB":297,"cachedRequests":14,"axeFailedRules":0,"axeFailedElements":0}
+    ]
+  },
+  "warm/produktion/om-oss": {
+    "url": "https://fikabaren-3ief.onrender.com/om-oss",
+    "median": {"performance":94,"accessibility":100,"fcpMs":761,"lcpMs":996,"tbtMs":198,"cls":0.132,"ttfbMs":14,"transferKiB":0,"requests":14,"jsTransferKiB":0,"jsUncompressedKiB":468,"cachedRequests":13,"axeFailedRules":0,"axeFailedElements":0},
+    "runs": [
+      {"performance":94,"accessibility":100,"fcpMs":773,"lcpMs":947,"tbtMs":140,"cls":0.132,"ttfbMs":14,"transferKiB":0,"requests":14,"jsTransferKiB":0,"jsUncompressedKiB":468,"cachedRequests":13,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":96,"accessibility":100,"fcpMs":760,"lcpMs":996,"tbtMs":239,"cls":0,"ttfbMs":14,"transferKiB":0,"requests":14,"jsTransferKiB":0,"jsUncompressedKiB":468,"cachedRequests":13,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":95,"accessibility":100,"fcpMs":761,"lcpMs":956,"tbtMs":95,"cls":0.133,"ttfbMs":14,"transferKiB":0,"requests":14,"jsTransferKiB":0,"jsUncompressedKiB":468,"cachedRequests":13,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":88,"accessibility":100,"fcpMs":802,"lcpMs":1311,"tbtMs":483,"cls":0,"ttfbMs":50,"transferKiB":0,"requests":14,"jsTransferKiB":0,"jsUncompressedKiB":468,"cachedRequests":13,"axeFailedRules":0,"axeFailedElements":0},
+      {"performance":92,"accessibility":100,"fcpMs":761,"lcpMs":1010,"tbtMs":198,"cls":0.132,"ttfbMs":13,"transferKiB":0,"requests":14,"jsTransferKiB":0,"jsUncompressedKiB":468,"cachedRequests":13,"axeFailedRules":0,"axeFailedElements":0}
+    ]
+  }
+}

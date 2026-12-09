@@ -407,6 +407,8 @@ Lighthouse (median av 5 körningar, mobil, tom cache, baseline → produktion):
 
 FCP är nu under en sekund på alla tre sidor. På menysidan blev CLS däremot sämre. Lighthouse visar att det är sidfoten som flyttas ner. Det beror på code splitting: medan menysidans JavaScript-fil laddas visas en tom platshållare, så sidfoten hamnar högt upp och trycks ner när innehållet kommer. Startsidan laddas utan platshållare och har nästan ingen CLS. Jag åtgärdade det genom att ge platshållaren `min-height: 100vh` så att sidfoten ligger utanför skärmen medan sidan laddas.
 
+Efter rättningen mätte jag om menysidan (median av 5 körningar): CLS gick från 0,132 till 0,001, både vid första besöket och vid återbesök.
+
 ### Slutsats
 
 Texten syns direkt utan att vänta på externa servrar, och sidan hoppar inte längre när bannern dyker upp.

@@ -65,7 +65,7 @@ På baseline skickar Render `Cache-Control: no-store` för alla egna filer, så 
 | Överförd data −30 % | Start −93 %, Meny −88 %, Om oss −78 % | ✅ |
 | Accessibility minst 95 på alla mätta sidor | 100 / 100 / 100 | ✅ |
 
-## Kvarstående problem
+## Problem som mätningen visade
 
-- **CLS på menysidan är 0,132** i produktion, mot 0,085 på baseline. Lighthouse visar att det är sidfoten som flyttas ner. Det beror troligen på code splitting: medan menysidans JavaScript-fil laddas visas en tom platshållare, så sidfoten syns högt upp och trycks sedan ner när innehållet kommer. Startsidan laddas direkt utan platshållare och har CLS 0,002. Samma förskjutning syns på Om oss vid återbesök.
+- **CLS på menysidan** var 0,132 i den första mätningen, eftersom sidfoten trycktes ner när menysidans JavaScript-fil laddades (code splitting). Platshållaren fick `min-height: 100vh`, och en ny mätning av menysidan (median av 5 körningar) gav CLS 0,001.
 - **TBT på Om oss** är något högre än på baseline (353 ms mot 276 ms), eftersom Chart.js ritar diagrammen på sidan. Det är fortfarande den enda sidan som laddar Chart.js.

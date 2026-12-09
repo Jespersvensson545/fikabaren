@@ -1,11 +1,23 @@
 {
-  "ci": {
-    "collect": {
-      "numberOfRuns": 5
-    },
-    "upload": {
-      "target": "filesystem",
-      "outputDir": "./lhci-reports"
+    "ci": {
+        "collect": {
+            "numberOfRuns": 5
+        },
+        "assert": {
+            "assertions": {
+                "categories:performance": ["warn", { "minScore": 0.9 }],
+                "categories:accessibility": ["warn", { "minScore": 0.95 }],
+                "largest-contentful-paint": [
+                    "warn",
+                    { "maxNumericValue": 2500 }
+                ],
+                "total-blocking-time": ["warn", { "maxNumericValue": 200 }],
+                "cumulative-layout-shift": ["warn", { "maxNumericValue": 0.1 }]
+            }
+        },
+        "upload": {
+            "target": "filesystem",
+            "outputDir": "./lhci-reports"
+        }
     }
-  }
 }

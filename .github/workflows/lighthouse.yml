@@ -30,7 +30,8 @@ jobs:
           npx --yes @lhci/cli@0.15.x collect \
             --url="$SITE/" \
             --url="$SITE/meny" \
-            --url="$SITE/meny/kanelbulle"
+            --url="$SITE/om-oss" \
+            npx --yes @lhci/cli@0.15.x assert
           npx --yes @lhci/cli@0.15.x upload
 
       - name: Spara rapporterna

@@ -299,9 +299,11 @@ Om oss-sidan ligger i en egen fil, som minskade från 210,17 kB till 177,68 kB (
 
 | Sida        | Performance före → efter | LCP före → efter | TBT före → efter | Överförd data före → efter |
 | ----------- | ------------------------ | ---------------- | ---------------- | -------------------------- |
-| Startsidan  | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
-| Menysidan   | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
-| Om oss      | [ ] → [ ]                | [ ] → [ ]        | [ ] → [ ]        | [ ] → [ ]                  |
+| Startsidan  | 52 → 96                  | 14,0 s → 1,8 s   | 809 → 225 ms     | 4 324 → 323 KiB            |
+| Menysidan   | 67 → 94                  | 6,4 s → 1,8 s    | 285 → 135 ms     | 2 224 → 256 KiB            |
+| Om oss      | 56 → 91                  | 6,8 s → 2,1 s    | 276 → 353 ms     | 1 329 → 295 KiB            |
+
+"Före" är baseline-sajten och "efter" är den publicerade produktionsversionen med samtliga optimeringar, mätt med tom cache. Byggresultatet ovan visar JavaScript-optimeringens egen effekt. Överförd JavaScript minskade från 783 KiB till 91 KiB på startsidan (5 123 KiB → 295 KiB okomprimerat). TBT på Om oss är något högre än på baseline eftersom Chart.js ritar diagrammen där. Alla mätningar finns i `/reports`.
 
 ### Ändrade filer
 
@@ -373,6 +375,16 @@ Första gången importerade jag hela typsnittspaketen. Då kom alla teckenuppsä
 | Renderingsblockerande typsnitts-CSS | 2                     | 0                    |
 | `font-display`                      | `block`               | `swap`               |
 | Kampanjbannern                      | Efter 1,8 s           | Direkt               |
+
+Lighthouse (median av 5 körningar, mobil, tom cache, baseline → produktion):
+
+| Sida       | FCP            | LCP            | CLS             |
+| ---------- | -------------- | -------------- | --------------- |
+| Startsidan | 2,0 s → 0,9 s  | 14,0 s → 1,8 s | 0,085 → 0,002   |
+| Menysidan  | 2,1 s → 0,9 s  | 6,4 s → 1,8 s  | 0,085 → 0,132   |
+| Om oss     | 5,5 s → 0,9 s  | 6,8 s → 2,1 s  | 0,085 → 0,000   |
+
+FCP är nu under en sekund på alla tre sidor. På menysidan blev CLS däremot sämre. Lighthouse visar att det är sidfoten som flyttas ner. Det beror på code splitting: medan menysidans JavaScript-fil laddas visas en tom platshållare, så sidfoten hamnar högt upp och trycks ner när innehållet kommer. Startsidan laddas utan platshållare och har nästan ingen CLS. Jag åtgärdade det genom att ge platshållaren `min-height: 100vh` så att sidfoten ligger utanför skärmen medan sidan laddas.
 
 ### Slutsats
 

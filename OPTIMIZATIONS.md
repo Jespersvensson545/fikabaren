@@ -364,13 +364,13 @@ Första gången importerade jag hela typsnittspaketen. Då kom alla teckenuppsä
 
 ### Resultat
 
-| | Före | Efter |
-|---|---|---|
-| Typsnitt/vikter | 6 typsnitt, 27 vikter | 3 typsnitt, 6 vikter |
-| Externa domäner för typsnitt | 2 | 0 |
-| Renderingsblockerande typsnitts-CSS | 2 | 0 |
-| `font-display` | `block` | `swap` |
-| Kampanjbannern | Efter 1,8 s | Direkt |
+|                                     | Före                  | Efter                |
+| ----------------------------------- | --------------------- | -------------------- |
+| Typsnitt/vikter                     | 6 typsnitt, 27 vikter | 3 typsnitt, 6 vikter |
+| Externa domäner för typsnitt        | 2                     | 0                    |
+| Renderingsblockerande typsnitts-CSS | 2                     | 0                    |
+| `font-display`                      | `block`               | `swap`               |
+| Kampanjbannern                      | Efter 1,8 s           | Direkt               |
 
 ### Slutsats
 
@@ -388,5 +388,52 @@ Jag har använt AI (Claude) som stöd för att planera stegen, förklara varför
 
 Lärdom: AI-förslag måste alltid kontrolleras mot verkligheten, till exempel vilken sajt man faktiskt mäter och vilken version som faktiskt används. Det räcker inte att något ser rimligt ut.
 
+## Jag använde också ai för att göra en snyggare rapport om vad jag har ändra och hur det har gåt till väga
 
-Jag använde också ai för att göra en snyggare rapport om vad jag har ändra och hur det har gåt till väga
+Monitoring (ops/monitoring)
+
+För att kunna följa applikationens prestanda och tillgänglighet över tid har jag vidareutvecklat den befintliga Lighthouse-konfigurationen i GitHub Actions.
+
+Syftet är att kunna upptäcka försämringar i prestanda och tillgänglighet när nya ändringar pushas till main.
+
+Ändringar
+
+Uppdaterat lighthouserc.json med gränsvärden för prestanda och tillgänglighet.
+
+Lagt till kommandot assert i lighthouse.yml för att automatiskt kontrollera mätresultaten mot gränsvärdena.
+
+Ändrat vilka sidor som mäts så att startsidan, menysidan och Om oss testas.
+
+Behållit fem mätningar per sida för att få ett mer tillförlitligt resultat.
+
+Behållit sparningen av Lighthouse-rapporter i GitHub Actions i 90 dagar.
+
+Gränsvärden
+
+Jag har lagt till följande gränsvärden:
+
+Performance: minst 90.
+
+Accessibility: minst 95.
+
+LCP: högst 2,5 sekunder.
+
+TBT: högst 200 millisekunder.
+
+CLS: högst 0,1.
+
+Om något av gränsvärdena inte uppnås visas en varning i GitHub Actions. Jag valde att använda warn istället för error så att mätningarna fortfarande kan genomföras och rapporterna sparas även om något gränsvärde inte uppnås.
+
+Testning och resultat
+
+Jag testade monitoring genom att tillfälligt lägga till ops/monitoring i workflowens branch-konfiguration. På så sätt kunde jag testa att Lighthouse fungerade innan ändringarna mergades till main.
+
+Workflowen genomfördes utan fel. Efter testningen tog jag bort den tillfälliga branch-konfigurationen så att automatiska mätningar återigen körs vid push till main.
+
+Rapporterna kan hämtas under Actions i GitHub, vilket gör det möjligt att jämföra tidigare mätresultat och upptäcka eventuella försämringar över tid.
+
+Användning av AI
+
+Jag har använt AI som stöd för att förstå hur Lighthouse CI fungerar och hur man kan konfigurera gränsvärden för att upptäcka försämringar i prestanda och tillgänglighet.
+
+Jag har själv genomfört ändringarna och testat att workflowen fungerar i GitHub Actions. Jag har även använt AI för att hjälpa mig strukturera och skriva dokumentationen.
